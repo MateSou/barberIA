@@ -199,27 +199,8 @@ Utilize uma instalação exclusiva para testes, com clientes fictícios e banco 
 
 Registre o commit (`git rev-parse HEAD`), versão do Python (`python --version`), dependências (`python -m pip freeze`), modelo, data e horário da execução. Para comparar modelos, altere `LLM_PRINCIPAL` entre `groq` e `gemini` e reinicie o backend. Registre o provedor que efetivamente respondeu; caso ocorra fallback, não atribua o resultado exclusivamente ao modelo principal. Para uma comparação isolada, desabilite o fallback no gerenciador de LLMs caso a versão do código não ofereça essa configuração, documentando a alteração.
 
-### 2. Testes técnicos
 
-Execute os scripts disponíveis na raiz do repositório, com o ambiente virtual ativo:
-
-```bash
-python teste_clientes.py
-python teste_agendamento.py
-python teste_llm.py
-python teste_groq.py
-```
-
-Com o Flask em execução, execute também:
-
-```bash
-python teste_api.py
-curl http://127.0.0.1:5000/api/health
-```
-
-Os scripts acima correspondem aos arquivos utilizados durante o desenvolvimento; confira sua presença e seus dados de entrada na versão clonada. Alguns podem criar registros ou consumir a quota das APIs. Restaure o banco de testes antes da avaliação conversacional.
-
-### 3. Protocolo de avaliação conversacional
+### 2. Protocolo de avaliação conversacional
 
 1. Inicie o backend e o bot conforme as instruções anteriores.
 2. Envie `/start` no Telegram e `/limpar` antes de cada cenário independente.
@@ -229,7 +210,7 @@ Os scripts acima correspondem aos arquivos utilizados durante o desenvolvimento;
 6. Registre resposta, função chamada e argumentos (quando observáveis nos logs), latência, resultado e provedor efetivo. Não registre credenciais.
 7. Repita os cenários três vezes, se a quota permitir, mantendo as mesmas condições para ambos os modelos.
 
-### 4. Cenários de teste
+### 3. Cenários de teste
 
 A tabela contém a bateria proposta de 60 cenários. As setas indicam mensagens sucessivas na mesma conversa. Os testes de falha e concorrência exigem preparação adicional e não são automatizados por este README.
 
@@ -298,7 +279,7 @@ A tabela contém a bateria proposta de 60 cenários. As setas indicam mensagens 
 
 Para T44, use duas requisições concorrentes de clientes distintos, com o mesmo profissional e intervalo livre; a execução sequencial pelo bot não comprova concorrência. Para T59 e T60, simule a exceção HTTP no provedor em ambiente de teste, respectivamente antes da escrita e após a confirmação da persistência. Confira os logs e o número de registros no banco. Caso não haja mecanismo de injeção de falhas implementado, registre esses testes como não executados, em vez de assumir sucesso.
 
-### 5. Registro e métricas
+### 4. Registro e métricas
 
 Registre uma linha por execução em uma planilha ou CSV:
 
